@@ -1,33 +1,129 @@
-# NH Utilities quests for GT: New Horizons
+<div align="center">
 
-Unofficial, optional quests for the items added by [NH Utilities](https://github.com/Keriils/NH-Utilities),
-placed inside the official GTNH 2.9.2 questbook chapters where each item becomes useful. 14 quests, no rewards,
-no official files changed. The mod is not included. Private project.
+# 📖 NH Utilities: The Missing Questbook 📖
 
-## Players
-Get `dist/nhu-quests-<version>.zip` and follow `package/README.txt` (also inside the zip).
+### *Because "figure it out yourself" is not documentation.*
 
-## Development
-    python3 build.py                  # writes dist/nhu-quests-<version>.zip
-    python3 build.py --allocate       # after adding a new quest slug
-    python3 -m unittest discover -s tests
+**14 quests · 0 rewards · 0 mercy**
+
+An unofficial, optional questbook add-on for **GregTech: New Horizons 2.9.2**
+covering the items from [NH Utilities](https://github.com/Keriils/NH-Utilities).
+
+</div>
+
+---
+
+## 🤔 What is this?
+
+NH Utilities hands you a bag of powerful toys and then wanders off without a word. No quests. No hints.
+Just you, NEI, and a growing sense of unease.
+
+This add-on puts quests **inside the official chapters**, right where each item starts to make sense.
+No new tab to ignore. No official files touched. No mod included (go get it yourself, you can manage).
+
+## 🎁 What you get
+
+| Stage | Quest | In which we discuss... |
+|---|---|---|
+| 🌱 Beginnings | **Before You Begin** | What the mod changed without asking |
+| 🪨 Stone Age | **Rings of Appetite** | Jewellery with a food obsession |
+| ♨️ Steam | **A Bigger Lunch** | A double chest of snacks in your pocket |
+| ⚡ LV | **Bottled Time** | Cheating, but in a bottle |
+| 🔥 MV | **Blast Furnace, but Magic** | Your EBF, now with wizardry |
+| 🪄 Thaumcraft | **Sticky Wizardry** | Duct tape. From a wand. |
+| 💎 EV | **Warp Insurance** | Protection from your reading habits |
+| 💎 EV | **Maintenance? Never Heard of It** | Skipping ahead *several* tiers |
+| 💎 EV | **Egg-Powered Industry** | Plugging dragon eggs into the grid |
+| 📡 EV | **Look Ma, No Cables** | Regretting every cable you ever laid |
+| 📡 EV | **Amps From Thin Air** | One amp was never enough |
+| ☢️ IV | **Spicy Sticks** | Reactor fuel, now with extra magic |
+| 🍱 AE2 | **Catering by Wireless** | Room service for your lunch box |
+| ♾️ UMV | **Bottled Forever** | For the truly impatient |
+
+**Recipes are not included.** NEI exists. You two should talk.
+
+> [!WARNING]
+> **Some of these items are serious shortcuts.** The Time Vial and the maintenance hatch will happily
+> shred the pack's pacing. Their quests tell you how to turn them off. What you do next is between you
+> and your conscience.
+
+## 🚀 Install (even a Steam Age player can do this)
+
+**1.** Get `nhu-quests-<version>.zip` (build it with `python3 build.py` if nobody handed you one).
+
+**2.** Unzip it into your instance's `.minecraft` folder.
+
+**3.** With the game closed:
+
+```bash
+python3 nhu-quests/nhu_quests.py auto        # Linux / macOS
+```
+```powershell
+py nhu-quests\nhu_quests.py auto             # Windows
+```
+
+**4.** In each existing world, run `/bq_admin default load`.
+
+Back up your world first. Yes, really. This is GregTech; you have suffered enough already.
+
+### 🤖 Too lazy to run a script? Good news.
+
+Prism Launcher can run it for you. **Edit instance → Settings → Custom commands → Pre-launch command:**
+
+```bash
+python3 "$INST_MC_DIR/nhu-quests/nhu_quests.py" auto
+```
+
+| Command | Effect |
+|---|---|
+| `auto` | Mod installed? Quests appear. Mod gone? Quests gone. |
+| `add` | Adds or updates the quests (refuses if the mod is missing) |
+| `remove` | Takes them away again. No hard feelings. |
+| `status` | Tells you what is going on |
+
+The script only touches files it created, and refuses to delete any you have edited.
+Needs **Python 3.8+**.
+
+> [!NOTE]
+> **Seeing placeholder items after disabling the mod?** Your world keeps its own copy of the questbook.
+> Run `/bq_admin default load` and they will leave you alone.
+
+## 🛠️ For tinkerers
+
+```bash
+python3 build.py                        # build dist/nhu-quests-<version>.zip
+python3 build.py --allocate             # register IDs for new quests
+python3 -m unittest discover -s tests   # prove you did not break it
+```
 
 | Path | Contents |
 |---|---|
-| `quests/addon.json` | Quest text, items, requirements, positions; bump `version` for each release |
-| `quests/id_registry.json` | Permanent quest IDs |
+| `quests/addon.json` | Quest text, items, requirements, positions, version |
+| `quests/id_registry.json` | Quest IDs. **Permanent. Do not touch.** Progress depends on them. |
 | `quests/chapters.json` | Official chapter folder names |
 | `quests/machine_ids.json`, `item_registry.txt` | Items checked against |
-| `package/` | Player script and instructions |
+| `package/` | The player script and instructions |
 
-This repository does not carry the official questbook, so it cannot check that requirements still exist,
-that positions are free, or that lines are clear. Positions and requirements were checked against the official
-fixed 2.9.2 questbook when version 0.3.2 was made. Recheck new or moved quests in game.
+The build cannot check positions, lines or requirements against the official questbook, because that
+questbook is not in this repository. If you add or move a quest, look at it in game.
 
-## Status (version 0.3.2)
-- In game (tester): placement and earlier quest versions approved; hiding by removing the files works, with a
-  `/bq_admin default load` needed in existing worlds.
-- Not confirmed in game: the final EV requirements, the later-tier item behaviour and metadata, the packaged
-  script in a launcher, and Windows.
-- Item behaviour and tier placement come from reading the NH Utilities 1.7.0 source; later-tier placement is an
-  estimate. Tested only with NH Utilities 1.7.0.
+## 🧪 Honesty corner (the one part with no jokes)
+
+Version **0.3.2**, tested only against **NH Utilities 1.7.0**.
+
+- **Confirmed in game:** placement and earlier quest versions were approved; removing the quest files and
+  then running a default load is how they are cleared from existing worlds.
+- **Not yet confirmed in game:** the final EV requirements, later-tier item behaviour and item metadata,
+  the packaged script in a launcher, and anything on Windows.
+- Item behaviour and tier placement come from reading the mod's source. Later-tier placement is an estimate.
+- Positions and requirements were checked against the official fixed 2.9.2 questbook.
+
+---
+
+<div align="center">
+
+*Unofficial. Not affiliated with GT: New Horizons or the NH Utilities authors.*
+
+**Now go automate something.**
+
+</div>
