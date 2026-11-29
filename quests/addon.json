@@ -1,0 +1,1202 @@
+{
+  "version": "0.3.2",
+  "mod_jar": "NHUtilities-*.jar",
+  "quests": [
+    {
+      "slug": "nhu-before",
+      "name": "NH Utilities: Before You Begin",
+      "chapter": "And So, It Begins",
+      "main": false,
+      "icon": [
+        "NHUtilities:TimeVial",
+        0
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAAAA==",
+          "name": "Your First Night"
+        }
+      ],
+      "desc": [
+        "So you installed NH Utilities. It ships with no questbook, because apparently GregTech players enjoy guessing. We took pity. Look for quests marked 'NH Utilities' as you progress; all of them are optional.",
+        "Read this before you thank anyone: by default the mod stops pollution from poisoning you, and it replaces some of the pack's wireless energy and data hatch recipes. It also tinkers with a few items from other mods. It did not ask first.",
+        "If you would rather keep your suffering authentic, open config/NHUtilities/NHUtilities.cfg and look for enableRemovePollutionEffectForPlayer, enableBanOriginalWirelessRecipes and enableTimeVial.",
+        "[note]Close the game before editing. Then tick the box, you survivor of reading.[/note]"
+      ],
+      "task": null,
+      "x": 156,
+      "y": 60
+    },
+    {
+      "slug": "nhu-rings",
+      "name": "NH Utilities: Rings of Appetite",
+      "chapter": "Tier 0 - Stone Age",
+      "main": false,
+      "icon": [
+        "NHUtilities:GluttonyRing",
+        0
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAAJQ==",
+          "name": "Getting Iron"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] Finally, jewellery with a food obsession. NEI knows how to make one. Ask it nicely.",
+        "The Gluttony Ring lets you eat almost instantly. Your table manners were not going to survive this pack anyway.",
+        "[warn]The Hunger Ring empties your food bar while you wear it. Yes, on purpose. Use it to make room for another meal, keep food within reach, and take it off before you starve in front of a creeper.[/warn]",
+        "The two rings are closer relatives than they look. Wear either one in a Baubles ring slot. Either ring completes this quest."
+      ],
+      "task": {
+        "any_one": true,
+        "items": [
+          [
+            "NHUtilities:GluttonyRing",
+            0,
+            1
+          ],
+          [
+            "NHUtilities:HungerRing",
+            0,
+            1
+          ]
+        ]
+      },
+      "x": 252,
+      "y": 396
+    },
+    {
+      "slug": "nhu-lunch",
+      "name": "NH Utilities: A Bigger Lunch",
+      "chapter": "Tier 0.5 - Steam",
+      "main": false,
+      "icon": [
+        "NHUtilities:LunchBoxPlus",
+        0
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAADtA==",
+          "name": "Better Than Iron"
+        },
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAAMg==",
+          "name": "Macerator v1.0!",
+          "line": "implicit"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] This pack wants you to eat a varied diet. Your inventory would like a word.",
+        "The Lunch Box Plus holds 54 slots of food. That is an entire double chest of snacks in your pocket, and nobody will ask how.",
+        "It is not cheap, and your macerator may have opinions about where the shiny things went. NEI has the details.",
+        "Sneak and right-click while holding it to open it and fill it."
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:LunchBoxPlus",
+            0,
+            1
+          ]
+        ]
+      },
+      "x": 240,
+      "y": 516
+    },
+    {
+      "slug": "nhu-vial",
+      "name": "NH Utilities: Bottled Time",
+      "chapter": "Tier 1 - LV",
+      "main": false,
+      "icon": [
+        "NHUtilities:TimeVial",
+        0
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAACIA==",
+          "name": "Compact? Or is it?"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] Tired of staring at progress bars? Congratulations, you are playing GregTech. NH Utilities offers a bottle that cheats.",
+        "The Time Vial stores time while you carry it, then spends that time to speed up a machine.",
+        "Making one is a small scavenger hunt through your own tech tree. NEI will guide you, one sub-recipe at a time.",
+        "Right-click a working machine with the vial to run it at 4x speed. Right-click the speed effect again to raise the multiplier. Sneak and right-click the effect to recover unused time, since you paid for it.",
+        "[warn]This is a serious shortcut. For the pack's intended pace, do not use the vial, or set enableTimeVial to false. GregTech will not judge you. Much.[/warn]"
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:TimeVial",
+            0,
+            1
+          ]
+        ]
+      },
+      "x": 624,
+      "y": 492
+    },
+    {
+      "slug": "nhu-tape",
+      "name": "NH Utilities: Sticky Wizardry",
+      "chapter": "Focus on Wand Foci & EMT",
+      "main": false,
+      "icon": [
+        "NHUtilities:FocusTape",
+        0
+      ],
+      "requires": [
+        {
+          "original": "l4q7oG79RfCZjnE_Ys57DA==",
+          "name": "But Duct Tape Already is Magical!",
+          "line": "implicit"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] Duct tape solves everything. Now it solves it from the end of a wand.",
+        "Right-click a maintenance hatch with a wand carrying this focus to fix its problems for a bit of vis. The machine is switched off while you do it, so remember to turn it back on before wondering why nothing is happening."
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:FocusTape",
+            0,
+            1
+          ]
+        ]
+      },
+      "x": 264,
+      "y": -12
+    },
+    {
+      "slug": "nhu-ebf",
+      "name": "NH Utilities: Blast Furnace, but Magic",
+      "chapter": "Tier 2 - MV",
+      "main": false,
+      "icon": [
+        "gregtech:gt.blockmachines",
+        25000
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAMAA==",
+          "name": "First Kanthal"
+        },
+        {
+          "original": "AAAAAAAAAAAAAAAAAAADRg==",
+          "name": "Advanced Circuits",
+          "line": "implicit"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] You built an Electric Blast Furnace. Naturally someone decided it needed more wizardry.",
+        "The Thaumic Electric Blast Furnace runs up to 4 recipes in parallel, uses 80% of the power and gets a 100% speed bonus. Its coils work like the ones you already resent.",
+        "Check the Thaumonomicon for the research and NEI for the structure and costs."
+      ],
+      "task": {
+        "items": [
+          [
+            "gregtech:gt.blockmachines",
+            25000,
+            1
+          ]
+        ]
+      },
+      "x": 288,
+      "y": 612
+    },
+    {
+      "slug": "nhu-purify",
+      "name": "NH Utilities: Warp Insurance",
+      "chapter": "Tier 4 - EV",
+      "main": false,
+      "icon": [
+        "NHUtilities:WarpWardRing",
+        0
+      ],
+      "requires": [
+        {
+          "original": "Jna1jgAySNSs8nS0YMXpLw==",
+          "name": "EV Field Generator"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] Spawning things in your factory because you read one forbidden book too many? Wear protection.",
+        "The Ring of Purification stops warp events while you wear it. According to its research notes, placing some GregTech blocks with it on can also clean away some warp.",
+        "It does not protect you from your own cable management."
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:WarpWardRing",
+            0,
+            1
+          ]
+        ]
+      },
+      "x": 72,
+      "y": 408
+    },
+    {
+      "slug": "nhu-hatch",
+      "name": "NH Utilities: Maintenance? Never Heard of It",
+      "chapter": "Tier 4 - EV",
+      "main": false,
+      "icon": [
+        "gregtech:gt.blockmachines",
+        15497
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAAsA==",
+          "name": "Tier 4 (EV)"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] The pack normally makes you earn a maintenance-free hatch much, much later. NH Utilities looked at that and shrugged.",
+        "With this mod, the Auto-Taping Maintenance Hatch becomes cheap enough to build around now, and your multiblocks stop asking for attention.",
+        "[warn]A very large shortcut. To keep the pack's intended pace, set enableDebugMaintenanceHatchRecipe to false and keep your wrench company.[/warn]"
+      ],
+      "task": {
+        "items": [
+          [
+            "gregtech:gt.blockmachines",
+            15497,
+            1
+          ]
+        ]
+      },
+      "x": 552,
+      "y": 12
+    },
+    {
+      "slug": "nhu-eggs",
+      "name": "NH Utilities: Egg-Powered Industry",
+      "chapter": "Tier 4 - EV",
+      "main": false,
+      "icon": [
+        "gregtech:gt.blockmachines",
+        25001
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAGew==",
+          "name": "Dragon Egg Omelet"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] Some people hatch dragon eggs. Some people eat them. You are going to plug one into the grid.",
+        "The Egg Energy Absorber generates power from dragon eggs and does nothing else. Use a screwdriver to switch its output voltage; the amperage follows the current power.",
+        "Higher tiers exist for people whose ambitions are larger than their egg supply. Any tier completes this quest."
+      ],
+      "task": {
+        "items": [
+          [
+            "gregtech:gt.blockmachines",
+            25001,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25002,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25003,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25004,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25005,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25006,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25007,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25008,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25009,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25010,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25011,
+            1
+          ]
+        ],
+        "any_one": true
+      },
+      "x": 288,
+      "y": 552
+    },
+    {
+      "slug": "nhu-covers",
+      "name": "NH Utilities: Look Ma, No Cables",
+      "chapter": "Storing and Transforming EU",
+      "main": false,
+      "icon": [
+        "NHUtilities:WirelessCoverItem",
+        15
+      ],
+      "requires": [
+        {
+          "original": "Dif-0NSERYGdGP7j8xAzPQ==",
+          "name": "Wireless Power!?"
+        },
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAAsA==",
+          "name": "Tier 4 (EV)",
+          "line": "implicit"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] You have spent hours laying cable. Here is a cover that makes it feel like a poor life choice.",
+        "Wireless energy covers feed a machine from your wireless network; dynamo covers send power into it. Check which one you made before blaming the network.",
+        "NH Utilities also replaces some of the pack's own wireless recipes, so trust NEI over memory. Any cover completes this quest."
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:WirelessCoverItem",
+            1,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            2,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            3,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            4,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            5,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            6,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            7,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            8,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            9,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            10,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            11,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            12,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            13,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            14,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            15,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            16,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            17,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            18,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            19,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            20,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            21,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            22,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            23,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            24,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            25,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            26,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            27,
+            1
+          ],
+          [
+            "NHUtilities:WirelessCoverItem",
+            28,
+            1
+          ]
+        ],
+        "any_one": true
+      },
+      "x": 504,
+      "y": 252
+    },
+    {
+      "slug": "nhu-hatches",
+      "name": "NH Utilities: Amps From Thin Air",
+      "chapter": "Storing and Transforming EU",
+      "main": false,
+      "icon": [
+        "gregtech:gt.blockmachines",
+        25104
+      ],
+      "requires": [
+        {
+          "original": "49YfyyG5R8KKRRUKePOqfQ==",
+          "name": "Energized Wireless Dynamo Hatch"
+        },
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAAsA==",
+          "name": "Tier 4 (EV)",
+          "line": "implicit"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] One amp was never going to be enough. It never is.",
+        "NH Utilities adds multi-amp wireless energy and dynamo hatches across many voltage tiers, for multiblocks that drink power by the bucket.",
+        "Match the voltage carefully. Wireless explosions are still explosions. Any of the added multi-amp wireless hatches completes this quest."
+      ],
+      "task": {
+        "items": [
+          [
+            "gregtech:gt.blockmachines",
+            25101,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25102,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25103,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25104,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25105,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25106,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25107,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25108,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25109,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25110,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25111,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25112,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25113,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25114,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25115,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25116,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25117,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25118,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25119,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25120,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25121,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25122,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25123,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25124,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25125,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25126,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25127,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25128,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25129,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25130,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25131,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25132,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25133,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25134,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25135,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25136,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25137,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25138,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25139,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25140,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25141,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25142,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25143,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25144,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25145,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25146,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25147,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25148,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25149,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25150,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25151,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25152,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25153,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25154,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25155,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25156,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25157,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25158,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25159,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25160,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25161,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25162,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25163,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25164,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25165,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25166,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25167,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25168,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25169,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25170,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25171,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25172,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25173,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25174,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25175,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25176,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25177,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25178,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25179,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25180,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25181,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25182,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25183,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25184,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25185,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25186,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25187,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25188,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25189,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25190,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25191,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25192,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25193,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25194,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25195,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25196,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25197,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25198,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25200,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25201,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25202,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25203,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25204,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25205,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25206,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25207,
+            1
+          ],
+          [
+            "gregtech:gt.blockmachines",
+            25208,
+            1
+          ]
+        ],
+        "any_one": true
+      },
+      "x": 264,
+      "y": 636
+    },
+    {
+      "slug": "nhu-rods",
+      "name": "NH Utilities: Spicy Sticks",
+      "chapter": "Tier 5 - IV",
+      "main": false,
+      "icon": [
+        "NHUtilities:RodRadianceUranium",
+        0
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAL9Q==",
+          "name": "Uranium?",
+          "line": "implicit"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] Ordinary uranium was too calm, so these rods add Thaumcraft to the reactor. What could possibly go wrong?",
+        "Radiance Uranium and the even angrier Primordial Pearl Plutonium rods are reactor fuels with MOX behaviour. Each has dual and quad versions, and spent rods can be recycled.",
+        "[warn]Expect serious magical research before you see one. Plan your cooling before you load it. Either single rod completes this quest.[/warn]"
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:RodRadianceUranium",
+            0,
+            1
+          ],
+          [
+            "NHUtilities:RodPrimordialPearlPlutonium",
+            0,
+            1
+          ]
+        ],
+        "any_one": true
+      },
+      "x": 1512,
+      "y": 960
+    },
+    {
+      "slug": "nhu-eternity",
+      "name": "NH Utilities: Bottled Forever",
+      "chapter": "Tier 12 - UMV",
+      "main": false,
+      "icon": [
+        "NHUtilities:EternityVial",
+        0
+      ],
+      "requires": [
+        {
+          "original": "rdzpjzaCS2epgavzZr6L9A==",
+          "name": "UMV Field Generator"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] The Time Vial was cute. You are past cute.",
+        "The Eternity Vial is the endgame answer to waiting. If you have reached this point, you have earned the right to be impatient.",
+        "NEI will explain the cost. You may wish to sit down first."
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:EternityVial",
+            0,
+            1
+          ]
+        ]
+      },
+      "x": 372,
+      "y": 192
+    },
+    {
+      "slug": "nhu-dispatcher",
+      "name": "NH Utilities: Catering by Wireless",
+      "chapter": "Applied Energistics",
+      "main": false,
+      "icon": [
+        "NHUtilities:LunchDispatcher",
+        0
+      ],
+      "requires": [
+        {
+          "original": "AAAAAAAAAAAAAAAAAAAJ7w==",
+          "name": "Wireless 3.0"
+        }
+      ],
+      "desc": [
+        "[note]Optional add-on quest.[/note] Refilling your own lunch box is for people without an AE network.",
+        "The Lunch Dispatcher connects to your ME network and tops up your Lunch Box Plus every 30 seconds, even across dimensions. It works from the identity card you put inside it.",
+        "A separate subnetwork for food keeps your main network from developing indigestion."
+      ],
+      "task": {
+        "items": [
+          [
+            "NHUtilities:LunchDispatcher",
+            0,
+            1
+          ]
+        ]
+      },
+      "x": 312,
+      "y": 420
+    }
+  ]
+}

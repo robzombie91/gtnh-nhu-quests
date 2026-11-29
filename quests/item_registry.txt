@@ -1,0 +1,12 @@
+NHUtilities:EternityVial
+NHUtilities:FocusTape
+NHUtilities:GluttonyRing
+NHUtilities:HungerRing
+NHUtilities:LunchBoxPlus
+NHUtilities:LunchDispatcher
+NHUtilities:RodPrimordialPearlPlutonium
+NHUtilities:RodRadianceUranium
+NHUtilities:TimeVial
+NHUtilities:WarpWardRing
+NHUtilities:WirelessCoverItem
+gregtech:gt.blockmachines
