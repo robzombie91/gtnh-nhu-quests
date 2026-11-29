@@ -69,4 +69,59 @@ class Script(unittest.TestCase):
         self.jar.write_bytes(b"x"); shutil.rmtree((self.dq / next(iter(FILES))).parent)
         self.assertIn("lacks the chapter", self.run_script("add")[1])
 
+sys.path.insert(0, str(ROOT / "package"))
+import nhu_quests as N  # noqa: E402
+
+class Detection(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup); self.home = Path(tmp.name)
+        self.root = self.home / ".local/share/PrismLauncher"; self.elsewhere = self.home / "downloads"; self.elsewhere.mkdir()
+
+    def make(self, folder, sub=".minecraft", pack="GT-New-Horizons", jar=None, name=None, base=None):
+        inst = (base or self.root / "instances") / folder
+        dq = inst / sub / "config/betterquesting/DefaultQuests"; dq.mkdir(parents=True); (inst / sub / "mods").mkdir()
+        (dq / "QuestSettings.json").write_text(pack)
+        if name: (inst / "instance.cfg").write_text(f"[General]\nname={name}\n")
+        if jar: (inst / sub / "mods" / jar).write_text("x")
+        return (inst / sub).resolve()
+
+    def found(self): return N.prism_instances(N.prism_roots(env={}, home=self.home))
+
+    def test_lists_only_gtnh_instances_with_mod_state(self):
+        on = self.make("a", jar="NHUtilities-1.7.0.jar", name="Main")
+        off = self.make("b", sub="minecraft", jar="NHUtilities-1.7.0.jar.disabled")
+        self.make("other", pack="Some Other Pack")
+        self.assertEqual(self.found(), [("b", off, False), ("Main", on, True)])
+
+    def test_custom_instance_folder(self):
+        base = self.home / "games"; mc = self.make("x", base=base)
+        self.root.mkdir(parents=True); (self.root / "prismlauncher.cfg").write_text(f"[General]\nInstanceDir={base}\n")
+        self.assertEqual([f[1] for f in self.found()], [mc])
+
+    def test_windows_location(self):
+        roots = N.prism_roots(env={"APPDATA": str(self.home / "AppData")}, home=self.home)
+        self.assertIn(self.home / "AppData/PrismLauncher", roots)
+
+    def test_never_guesses(self):
+        mc = self.make("a"); listed = self.found()
+        with self.assertRaisesRegex(N.Refused, "--minecraft"): N.choose(listed, interactive=False)
+        for answer in ("", "0", "2", "y"):
+            with self.assertRaisesRegex(N.Refused, "cancelled"): N.choose(listed, True, ask=lambda _: answer)
+        self.assertEqual(N.choose(listed, True, ask=lambda _: "1"), mc)
+        with self.assertRaisesRegex(N.Refused, "no GT"): N.choose([], True)
+
+    def test_explicit_choice_wins_and_a_wrong_one_is_refused(self):
+        a, b = self.make("a"), self.make("b")
+        self.assertEqual(N.find_minecraft(str(a), env={"INST_MC_DIR": str(b)}, here=self.elsewhere), a)
+        self.assertEqual(N.find_minecraft(None, env={"INST_MC_DIR": str(b)}, here=self.elsewhere), b)
+        self.assertEqual(N.find_minecraft(None, env={}, here=a / "nhu-quests"), a)
+        with self.assertRaisesRegex(N.Refused, "no GT"): N.find_minecraft(str(self.elsewhere), env={}, here=a)
+
+    def test_non_interactive_run_outside_an_instance_changes_nothing(self):
+        mc = self.make("a", jar="NHUtilities-1.7.0.jar"); before = tree(mc)
+        zipfile.ZipFile(B.package(self.home / "p.zip")).extractall(self.elsewhere)
+        p = subprocess.run([sys.executable, "-I", str(self.elsewhere / "nhu-quests/nhu_quests.py"), "auto"],
+                           capture_output=True, text=True, env={"HOME": str(self.home)}, stdin=subprocess.DEVNULL)
+        self.assertEqual(p.returncode, 2); self.assertIn("--minecraft", p.stderr); self.assertEqual(tree(mc), before)
+
 if __name__ == "__main__": unittest.main()

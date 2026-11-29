@@ -51,7 +51,7 @@ No new tab to ignore. No official files touched. No mod included (go get it your
 
 **1.** Get `nhu-quests-<version>.zip` (build it with `python3 build.py` if nobody handed you one).
 
-**2.** Unzip it into your instance's `.minecraft` folder.
+**2.** Unzip it anywhere. No folder archaeology required.
 
 **3.** With the game closed:
 
@@ -62,13 +62,16 @@ python3 nhu-quests/nhu_quests.py auto        # Linux / macOS
 py nhu-quests\nhu_quests.py auto             # Windows
 ```
 
+The script finds your Prism Launcher GTNH instances and asks which one you mean. It will not guess.
+We have all seen what guessing does to a base.
+
 **4.** In each existing world, run `/bq_admin default load`.
 
 Back up your world first. Yes, really. This is GregTech; you have suffered enough already.
 
 ### 🤖 Too lazy to run a script? Good news.
 
-Prism Launcher can run it for you. **Edit instance → Settings → Custom commands → Pre-launch command:**
+Unzip into the instance's `.minecraft` folder, and Prism Launcher can run it for you. **Edit instance → Settings → Custom commands → Pre-launch command:**
 
 ```bash
 python3 "$INST_MC_DIR/nhu-quests/nhu_quests.py" auto
@@ -80,6 +83,7 @@ python3 "$INST_MC_DIR/nhu-quests/nhu_quests.py" auto
 | `add` | Adds or updates the quests (refuses if the mod is missing) |
 | `remove` | Takes them away again. No hard feelings. |
 | `status` | Tells you what is going on |
+| `list` | Shows your GTNH instances and which have the mod |
 
 The script only touches files it created, and refuses to delete any you have edited.
 Needs **Python 3.8+**.
@@ -109,12 +113,12 @@ questbook is not in this repository. If you add or move a quest, look at it in g
 
 ## 🧪 Honesty corner (the one part with no jokes)
 
-Version **0.3.2**, tested only against **NH Utilities 1.7.0**.
+Version **0.3.3**, tested only against **NH Utilities 1.7.0**.
 
 - **Confirmed in game:** placement and earlier quest versions were approved; removing the quest files and
   then running a default load is how they are cleared from existing worlds.
 - **Not yet confirmed in game:** the final EV requirements, later-tier item behaviour and item metadata,
-  the packaged script in a launcher, and anything on Windows.
+  the packaged script in a launcher, instance detection outside Linux, and anything on Windows.
 - Item behaviour and tier placement come from reading the mod's source. Later-tier placement is an estimate.
 - Positions and requirements were checked against the official fixed 2.9.2 questbook.
 

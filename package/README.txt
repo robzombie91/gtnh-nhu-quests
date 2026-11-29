@@ -1,7 +1,8 @@
 NH Utilities quests for GT: New Horizons 2.9.2 (optional, unofficial)
 Quests for the items added by the NH Utilities mod. The mod itself is not included.
 
-1. Unzip into the instance's .minecraft folder (you get .minecraft/nhu-quests).
+1. Unzip anywhere. The script finds your Prism Launcher GT: New Horizons instances and asks which to use.
+   For the pre-launch command below, unzip into the instance's .minecraft (you get .minecraft/nhu-quests).
 2. With the game closed:        python3 nhu-quests/nhu_quests.py auto
    Windows:                     py nhu-quests\nhu_quests.py auto
 3. In each existing world:      /bq_admin default load
