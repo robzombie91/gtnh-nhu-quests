@@ -19,6 +19,9 @@ HERE = Path(__file__).resolve().parent
 RECORD = "config/betterquesting/addon-nhu-manifest.json"
 MOD = "NHUtilities-*.jar"   # a mod disabled by the launcher (.jar.disabled) does not match
 
+WARNING = ("WARNING: NH Utilities negates GT: New Horizons' gated progression altogether.\n"
+           "Do NOT ask the official GTNH developers for support with this mod or these quests.")
+
 class Refused(Exception): pass
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -158,6 +161,7 @@ def main(argv=None):
         before = instance.installed
         message = getattr(instance, a.action)()
         print(message)
+        if instance.present: print(WARNING)
         if instance.installed != before: print("Now run /bq_admin default load in each existing world.")
     except (Refused, OSError, ValueError, KeyError, EOFError, KeyboardInterrupt) as e:
         print(f"REFUSED: {e}", file=sys.stderr); return 2

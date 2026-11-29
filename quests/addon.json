@@ -1,5 +1,5 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "mod_jar": "NHUtilities-*.jar",
   "quests": [
     {
@@ -19,6 +19,7 @@
       ],
       "desc": [
         "So you installed NH Utilities. It ships with no questbook, because apparently GregTech players enjoy guessing. We took pity. Look for quests marked 'NH Utilities' as you progress; all of them are optional.",
+        "[warn]NH Utilities bypasses GT: New Horizons' gated progression altogether. If you play with it, you are no longer playing the pack as designed. Do NOT ask the official GTNH developers for support with this mod or these quests. It is not theirs.[/warn]",
         "Read this before you thank anyone: by default the mod stops pollution from poisoning you, and it replaces some of the pack's wireless energy and data hatch recipes. It also tinkers with a few items from other mods. It did not ask first.",
         "If you would rather keep your suffering authentic, open config/NHUtilities/NHUtilities.cfg and look for enableRemovePollutionEffectForPlayer, enableBanOriginalWirelessRecipes and enableTimeVial.",
         "[note]Close the game before editing. Then tick the box, you survivor of reading.[/note]"

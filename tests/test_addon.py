@@ -33,6 +33,14 @@ class Build(unittest.TestCase):
         bad(lambda q: q["nhu-rings"].update(chapter="Nowhere"), "unknown chapter")
         bad(lambda q: q["nhu-rings"].update(slug="nhu-new"), "no registered id")
 
+    def test_progression_and_support_warning_is_everywhere(self):
+        first = next(q for q in B.read("addon.json")["quests"] if q["slug"] == "nhu-before")
+        texts = [" ".join(first["desc"]), (ROOT / "README.md").read_text(), (ROOT / "package/README.txt").read_text(),
+                 (ROOT / "package/nhu_quests.py").read_text()]
+        for text in texts:
+            self.assertIn("gated progression altogether", text)
+            self.assertRegex(text, r"(?i)do(\*\*)? ?not ask the official GTNH")
+
     def test_text_does_not_give_recipes_away(self):
         for q in B.read("addon.json")["quests"]:
             self.assertNotRegex(" ".join(q["desc"]).lower(), r"craft it from|four iron ingots|three gold")

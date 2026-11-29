@@ -11,6 +11,14 @@ covering the items from [NH Utilities](https://github.com/Keriils/NH-Utilities).
 
 </div>
 
+> [!CAUTION]
+> **NH Utilities negates GT: New Horizons' gated progression altogether.** Install it and you are no longer
+> playing the pack as designed.
+>
+> **Do not ask the official GTNH developers for support** with this mod or these quests. It is not theirs, and
+> it is not their problem. Quest add-on bugs go to [this repository's issues](https://github.com/robzombie91/gtnh-nhu-quests/issues);
+> mod bugs go to [NH Utilities](https://github.com/Keriils/NH-Utilities/issues).
+
 ---
 
 ## 🤔 What is this?
@@ -117,7 +125,7 @@ questbook is not in this repository. If you add or move a quest, look at it in g
 
 ## 🧪 Honesty corner (the one part with no jokes)
 
-Version **0.3.3**, tested only against **NH Utilities 1.7.0**.
+Version **0.3.4**, tested only against **NH Utilities 1.7.0**.
 
 - **Confirmed in game:** placement and earlier quest versions were approved; removing the quest files and
   then running a default load is how they are cleared from existing worlds.
