@@ -49,7 +49,11 @@ No new tab to ignore. No official files touched. No mod included (go get it your
 
 ## 🚀 Install (even a Steam Age player can do this)
 
-**1.** Get `nhu-quests-<version>.zip` (build it with `python3 build.py` if nobody handed you one).
+**1.** Grab `nhu-quests-<version>.zip` from [Releases](https://github.com/robzombie91/gtnh-nhu-quests/releases)
+(or build it with `python3 build.py`, you show-off).
+
+> [!IMPORTANT]
+> This is an **early pre-release**. Read the Honesty corner below before pointing it at a world you love.
 
 **2.** Unzip it anywhere. No folder archaeology required.
 
@@ -123,6 +127,11 @@ Version **0.3.3**, tested only against **NH Utilities 1.7.0**.
 - Positions and requirements were checked against the official fixed 2.9.2 questbook.
 
 ---
+
+## 📜 Licence
+
+[MIT](LICENSE) for this project's own files. NH Utilities and GT: New Horizons belong to their authors and keep
+their own licences.
 
 <div align="center">
 
