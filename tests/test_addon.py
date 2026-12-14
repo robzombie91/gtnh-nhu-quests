@@ -11,7 +11,7 @@ def fake_instance(root):
     """Only what the script looks for: the questbook's chapter folders and a mods folder."""
     mc = Path(root) / "mc"; dq = mc / "config/betterquesting/DefaultQuests"
     for d in {str(Path(p).parent) for p in FILES}: (dq / d).mkdir(parents=True, exist_ok=True)
-    (dq / "QuestSettings.json").write_text("{}"); (mc / "mods").mkdir()
+    (dq / "QuestSettings.json").write_text('{"packName": "GT-New-Horizons"}'); (mc / "mods").mkdir()
     (dq / next(iter(FILES))).with_name("Official.json").write_text("official")
     return mc, dq
 
