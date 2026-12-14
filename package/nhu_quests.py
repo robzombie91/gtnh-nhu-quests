@@ -24,8 +24,19 @@ WARNING = ("WARNING: NH Utilities negates GT: New Horizons' gated progression al
 
 class Refused(Exception): pass
 
+TMP = ".nhu-tmp"   # suffix of files staged next to their destination
+
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def load(path): return json.loads(path.read_text(encoding="utf-8"))
+def staged(path): return path.with_name(path.name + TMP)
+
+def write_file(path, b):
+    """Write and flush to disk; a failure here leaves only a stray staged file."""
+    with open(path, "wb") as f:
+        f.write(b); f.flush(); os.fsync(f.fileno())
+
+def write_atomic(path, b):
+    write_file(staged(path), b); os.replace(staged(path), path)
 
 def is_questbook(mc): return (mc / "config/betterquesting/DefaultQuests/QuestSettings.json").is_file()
 
@@ -79,10 +90,15 @@ def choose(instances, interactive, ask=input):
     return instances[int(answer) - 1][1]
 
 def find_minecraft(given, env=os.environ, here=HERE, interactive=None):
+    """Every route applies the same GT: New Horizons check, and a rejected target never falls back to another."""
     explicit = given or env.get("INST_MC_DIR")
-    for c in [Path(explicit)] if explicit else [here, *here.parents]:
-        if is_questbook(c): return c.resolve()
-    if explicit: raise Refused(f"no GT: New Horizons questbook at {explicit}")
+    if explicit:
+        if not is_gtnh(Path(explicit)): raise Refused(f"no GT: New Horizons questbook at {explicit}")
+        return Path(explicit).resolve()
+    for c in [here, *here.parents]:
+        if is_questbook(c):
+            if is_gtnh(c): return c.resolve()
+            raise Refused(f"the questbook at {c} is not GT: New Horizons'; pass --minecraft <path>")
     return choose(prism_instances(), sys.stdin.isatty() if interactive is None else interactive)
 
 def target(dq, rel):
@@ -100,45 +116,76 @@ class Instance:
         self.installed = load(self.record) if self.record.is_file() else None
         self.present = any((mc / "mods").glob(MOD))
 
-    def state(self):
-        if not self.installed: return {}
+    # The record is either a finished manifest, or, while an update is being applied, a journal:
+    #   {"pending": <new manifest>, "owned": {rel: [every hash this add-on may have left there]}}
+    # A file whose hash is in its known set is ours (old or new copy); anything else is a genuine user edit.
+    def known(self):
         out = {}
-        for rel, h in self.installed["files"].items():
-            p = target(self.dq, rel)
-            out[rel] = "missing" if not p.exists() else "ok" if digest(p) == h else "modified"
+        for rel, h in ((self.installed or {}).get("files") or {}).items(): out.setdefault(rel, set()).add(h)
+        for rel, hs in ((self.installed or {}).get("owned") or {}).items(): out.setdefault(rel, set()).update(hs)
         return out
+
+    def state(self):
+        out = {}
+        for rel, hs in self.known().items():
+            p = target(self.dq, rel)
+            out[rel] = "missing" if not p.exists() else "ok" if digest(p) in hs else "modified"
+        return out
+
+    def save(self, record):
+        write_atomic(self.record, (json.dumps(record, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+        self.installed = record
+
+    def clear_staged(self):
+        for rel in self.known(): staged(target(self.dq, rel)).unlink(missing_ok=True)
 
     def plan(self):
         """Verify the whole package against this instance before anything is changed."""
         man = load(self.package / "manifest.json"); data = {}
-        ours = set(self.installed["files"]) if self.installed else set()
+        ours = self.known()
         for rel, h in man["files"].items():
             dest = target(self.dq, rel); source = self.package / "DefaultQuests" / rel
             if not source.is_file() or digest(source) != h: raise Refused(f"package is incomplete or altered: {rel}")
             if dest.exists() and rel not in ours: raise Refused(f"a file with this name already exists: {rel}")
             if not dest.parent.is_dir(): raise Refused(f"this questbook lacks the chapter {dest.parent.name}")
-            data[dest] = source.read_bytes()
+            data[rel] = (dest, source.read_bytes())
         return man, data
+
+    def refuse_edits(self, doing):
+        changed = sorted(r for r, s in self.state().items() if s == "modified")
+        if changed: raise Refused(f"quest files were changed after they were added; nothing {doing}: {changed}")
 
     def remove(self):
         if not self.installed: return "nothing to remove"
-        state = self.state()
-        changed = [r for r, s in state.items() if s == "modified"]
-        if changed: raise Refused(f"quest files were changed after they were added; nothing removed: {changed}")
-        for rel, s in state.items():
+        self.refuse_edits("removed")
+        for rel, s in self.state().items():
             if s == "ok": target(self.dq, rel).unlink()
-        self.record.unlink(); self.installed = None
+        self.clear_staged(); self.record.unlink(); self.installed = None
         return "add-on quests removed"
 
     def add(self):
         if not self.present: raise Refused("NH Utilities is not in this instance's mods folder")
-        man, data = self.plan()   # fails before the old copy is touched
-        if self.installed == man and set(self.state().values()) == {"ok"}: return "add-on quests are up to date"
+        man, data = self.plan()                       # nothing changed yet
+        if self.installed == man and set(self.state().values()) == {"ok"}:
+            return "add-on quests are up to date"
+        self.refuse_edits("changed")                  # genuine edits are never overwritten
         updating = bool(self.installed)
-        if updating: self.remove()
-        self.record.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n", encoding="utf-8")   # record first
-        for dest, b in data.items(): dest.write_bytes(b)
-        self.installed = man
+        # 1. Stage every new file beside its destination. A failure here leaves the old copy untouched.
+        try:
+            for dest, b in data.values(): write_file(staged(dest), b)
+        except BaseException:
+            for dest, _ in data.values(): staged(dest).unlink(missing_ok=True)
+            raise
+        # 2. Journal: from here on, both the old and the new copies of each file are recognised as ours.
+        owned = {rel: sorted(hs) for rel, hs in self.known().items()}
+        for rel, h in man["files"].items(): owned[rel] = sorted(set(owned.get(rel, [])) | {h})
+        self.save({"pending": man, "owned": owned})
+        # 3. Apply: drop files the new version no longer has, then move each staged file into place atomically.
+        for rel, s in self.state().items():
+            if rel not in man["files"] and s == "ok": target(self.dq, rel).unlink()
+        for dest, _ in data.values(): os.replace(staged(dest), dest)
+        # 4. Commit the manifest last. A crash before this point is finished by simply running add/auto again.
+        self.save(man)
         return "add-on quests updated" if updating else "add-on quests added"
 
     def auto(self):
@@ -148,6 +195,7 @@ class Instance:
     def status(self):
         s = list(self.state().values())
         files = ", ".join(f"{s.count(k)} {k}" for k in sorted(set(s))) or "quests not added"
+        if self.installed and "pending" in self.installed: files += "; an update was interrupted (run add or auto to finish it)"
         return f"NH Utilities {'present' if self.present else 'absent'}; {files}"
 
 def main(argv=None):
